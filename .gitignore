@@ -1,0 +1,5 @@
+# Real emails, logs and captures can hold private details.
+*.eml
+*.evtx
+*.pcap
+*.pcapng

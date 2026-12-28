@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from sending anything anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Paste a suspicious email and see its warning signs. Runs only in your browser.">
+<title>Phishing Email Analyser</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Tools">
+  <a href="index.html" aria-current="page">Phishing emails</a>
+  <a href="https://slumpy-grumpy.github.io/network-traffic-triage/">Network traffic</a>
+  <a href="https://slumpy-grumpy.github.io/windows-event-triage/">Windows events</a>
+</nav></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Phishing Email Analyser</h1>
+    <p>Paste a suspicious email. You get a score, every reason behind it, and what to do next.</p>
+    <p class="private">Your email is checked inside this browser. It is not uploaded, stored or sent to anyone.</p>
+  </div>
+
+  <section class="panel inputs" aria-labelledby="in-title">
+    <h2 id="in-title">The email</h2>
+    <label for="email">Paste the text here. Include the headers if you can: they hold the best evidence.</label>
+    <textarea id="email" spellcheck="false" maxlength="2000000"></textarea>
+    <div class="row">
+      <button class="main" id="analyse" type="button">Analyse email</button>
+      <button id="clear" type="button">Clear</button>
+      <label for="file">or open a saved .eml file</label>
+      <input id="file" type="file" accept=".eml,.txt" style="width:auto">
+    </div>
+    <div class="samples"><p>Or try a made-up one:</p><div class="row" id="samples"></div></div>
+    <div id="status" class="status" role="status"></div>
+  </section>
+
+  <div id="results" hidden>
+    <section class="verdict" aria-labelledby="result-title">
+      <div>
+        <h2 id="result-title">Result</h2>
+        <p class="big" id="level"></p>
+        <p id="meaning"></p>
+        <h3>What to do now</h3>
+        <div id="advice"></div>
+      </div>
+      <div id="receipt"></div>
+    </section>
+    <section aria-labelledby="signs-title"><h2 id="signs-title">Warning signs found</h2><div id="signs"></div></section>
+    <section aria-labelledby="facts-title"><h2 id="facts-title">What the email contains</h2><div id="facts"></div></section>
+  </div>
+
+  <section aria-label="Help">
+    <details><summary>How to get the headers</summary>
+      <p><strong>Gmail:</strong> open the email on a computer, choose the three dots, then "Show original". <strong>Outlook on the web:</strong> three dots, View, then "View message source". Copy everything.</p></details>
+    <details><summary>How the score works</summary>
+      <p>Each warning sign adds a fixed number of points. Under 25 is low risk, 25 to 59 is suspicious, and 60 or more is high risk. Strong evidence, such as link text that lies, adds the most. Wording adds little, because normal emails can be urgent too.</p>
+      <p>On 4,000 real phishing emails that were kept aside while the rules were made, it flagged 71%. It wrongly flagged 3.5% of 2,075 normal ones. So it misses some, and it is sometimes wrong.</p></details>
+    <details><summary>What it cannot do</summary>
+      <p>It cannot prove that an email is safe or malicious. It does not look up websites or scan attachments, and it only reads English and Arabic wording. An email from a real account that was broken into can look perfect.</p></details>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p>Educational triage tool. It points out warning signs and never gives a final answer. Do not click a link or open an attachment to test it. Check important messages on the company's official website or a phone number you already have.</p></div></footer>
+<script src="engine.js"></script><script src="samples.js"></script><script src="csv.js"></script><script src="ui.js"></script><script src="app.js"></script>
+</body>
+</html>
